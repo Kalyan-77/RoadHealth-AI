@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Analysis Result{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/result.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="result-container">
+  <!-- Header Section -->
+  <div class="result-header">
+    <h3>Analysis Complete</h3>
+    <div class="result-badge">
+      Analysis Processed Successfully
+    </div>
+  </div>
+
+  <!-- Content Section -->
+  <div class="result-content">
+    
+    <!-- Info Alert (Optional) -->
+    <div class="info-alert">
+      <div>
+        Your road image has been analyzed using advanced AI technology. Review the detailed findings below.
+      </div>
+    </div>
+
+    <!-- Image Card -->
+    <div class="image-card">
+      <div class="image-label">
+        Analyzed Road Image
+      </div>
+      <div class="image-wrapper">
+        <img src="{{ road_image.image.url }}" alt="Analyzed Road Image">
+      </div>
+    </div>
+
+    <!-- Analysis Results Card -->
+    <div class="analysis-card">
+      <div class="analysis-header">
+        <div class="analysis-icon">🔍</div>
+        <h4>Analysis Report</h4>
+      </div>
+      <div class="analysis-content">
+        <pre>{{ road_image.result }}</pre>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <a href="{% url 'user_reports' %}" class="btn btn-secondary">
+        View All Reports
+      </a>
+      <a href="{% url 'upload_road_image' %}" class="btn btn-primary-alt">
+        Upload Another Image
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

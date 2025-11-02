@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load tz %}
+
+{% block title %}Home - RoadHealth AI{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}?v={{ now|date:'U' }}">
+{% endblock %}
+
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <img src="{% static 'images/images.jpeg' %}" alt="Road Infrastructure" class="hero-background">
+    <div class="container hero-content">
+        <div class="hero-icon">🛣️</div>
+        <h1 class="hero-title">RoadHealth AI</h1>
+        <p class="hero-subtitle mx-auto" style="max-width: 700px;">
+            Automated Pavement Condition Assessment using Advanced Computer Vision Technology.
+            Analyze road quality instantly without complex AI systems.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'register' %}" class="btn btn-hero-primary rounded-pill">
+                🚀 Get Started
+            </a>
+            <a href="#how-it-works" class="btn btn-hero-secondary rounded-pill">
+                📖 Learn More
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5 bg-white" id="how-it-works">
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <span class="section-tag">HOW IT WORKS</span>
+            <h2 class="section-title">Simple Process, Powerful Results</h2>
+            <p class="section-description mx-auto" style="max-width: 700px;">
+                Our innovative platform uses OpenCV to analyze pavement conditions without the need for complex AI models.
+                Get accurate assessments in just three simple steps.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-4">
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">📸</div>
+                    <h3 class="step-title">Upload Image</h3>
+                    <p class="step-description">
+                        Take a photo of the road pavement and upload it to our platform. Supports multiple image formats.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">🔍</div>
+                    <h3 class="step-title">Automated Analysis</h3>
+                    <p class="step-description">
+                        Our OpenCV algorithms detect cracks, potholes, and surface defects with high precision.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">📊</div>
+                    <h3 class="step-title">Get Report</h3>
+                    <p class="step-description">
+                        Receive detailed assessment reports with severity ratings and maintenance recommendations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <span class="section-tag">FEATURES</span>
+            <h2 class="section-title">Why Choose RoadHealth AI?</h2>
+            <p class="section-description mx-auto" style="max-width: 700px;">
+                Cutting-edge technology meets simplicity for comprehensive pavement analysis
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Fast Processing</h3>
+                    <p class="feature-description">
+                        Analyze road conditions in seconds with our optimized OpenCV algorithms.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">High Accuracy</h3>
+                    <p class="feature-description">
+                        Detect cracks, potholes, and surface defects with exceptional precision.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">Cost Effective</h3>
+                    <p class="feature-description">
+                        No expensive AI infrastructure needed. Works with standard computer vision.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Easy to Use</h3>
+                    <p class="feature-description">
+                        Simple interface that anyone can use without technical expertise.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">Detailed Reports</h3>
+                    <p class="feature-description">
+                        Comprehensive analysis reports with actionable insights and metrics.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Secure & Private</h3>
+                    <p class="feature-description">
+                        Your data is encrypted and stored securely with complete privacy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4 mb-md-0">
+                <span class="stat-number">10,000+</span>
+                <span class="stat-label">Roads Analyzed</span>
+            </div>
+            <div class="col-md-3 col-6 mb-4 mb-md-0">
+                <span class="stat-number">95%</span>
+                <span class="stat-label">Accuracy Rate</span>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Active Users</span>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Support Available</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2 class="cta-title">Ready to Transform Road Maintenance?</h2>
+        <p class="cta-description mx-auto" style="max-width: 700px;">
+            Join hundreds of professionals already using RoadHealth AI to streamline their pavement assessment process.
+            Start your free account today!
+        </p>
+        <a href="{% url 'register' %}" class="cta-button">
+            Create Free Account →
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                <div class="footer-logo">
+                    <span>🛣️</span>
+                    <span>RoadHealth AI</span>
+                </div>
+                <p class="footer-description">
+                    Advanced pavement condition assessment using computer vision technology.
+                    Making road maintenance smarter and more efficient.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">💼</a>
+                    <a href="#" class="social-link">📧</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'home' %}">→ Home</a></li>
+                    <li><a href="#how-it-works">→ How It Works</a></li>
+                    <li><a href="{% url 'register' %}">→ Get Started</a></li>
+                    <li><a href="{% url 'login' %}">→ Login</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#">→ Documentation</a></li>
+                    <li><a href="#">→ API Reference</a></li>
+                    <li><a href="#">→ Case Studies</a></li>
+                    <li><a href="#">→ Blog</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">→ Help Center</a></li>
+                    <li><a href="#">→ Contact Us</a></li>
+                    <li><a href="#">→ Privacy Policy</a></li>
+                    <li><a href="#">→ Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 RoadHealth AI. All rights reserved. Built with OpenCV Technology.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Remove padding for home page hero
+document.body.style.paddingTop = '0';
+</script>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}My Reports{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/reports.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="reports-container">
+  
+  <!-- Page Header -->
+  <div class="reports-header">
+    <h3>My Analysis Reports</h3>
+    <p class="reports-subtitle">View and manage all your road image analysis reports</p>
+    {% if reports %}
+    <span class="reports-count">{{ reports|length }} Report{{ reports|length|pluralize }}</span>
+    {% endif %}
+  </div>
+
+  {% if reports %}
+    <!-- Optional: Search/Filter Toolbar -->
+    <!-- Uncomment if you want search functionality
+    <div class="reports-toolbar">
+      <div class="search-box">
+        <input type="text" id="searchReports" placeholder="Search reports...">
+      </div>
+    </div>
+    -->
+
+    <!-- Reports Grid -->
+    <ul class="reports-grid">
+      {% for report in reports %}
+      <li class="report-card">
+        
+        <!-- Report Image -->
+        <div class="report-image-wrapper">
+          <img src="{{ report.image.url }}" alt="Road Analysis {{ forloop.counter }}">
+          <span class="report-badge">Report #{{ forloop.counter }}</span>
+        </div>
+
+        <!-- Report Content -->
+        <div class="report-content">
+          
+          <!-- Header with Icon and Date -->
+          <div class="report-header">
+            <div class="report-icon">🛣️</div>
+            <span class="report-date">
+              {% if report.created_at %}
+                {{ report.created_at|date:"M d, Y" }}
+              {% else %}
+                Recent
+              {% endif %}
+            </span>
+          </div>
+
+          <!-- Report Title -->
+          <h4 class="report-title">Road Analysis Report</h4>
+
+          <!-- Report Result Preview -->
+          <div class="report-result">
+            <p>{{ report.result|truncatewords:50 }}</p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="report-actions">
+            <a href="{% url 'analysis_result' report.id %}" class="btn-view">
+              <span>👁️</span> View Full Report
+            </a>
+            <!-- Optional: Add delete button if you have delete functionality
+            <button class="btn-delete" onclick="deleteReport({{ report.id }})">
+              <span>🗑️</span> Delete
+            </button>
+            -->
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+
+  {% else %}
+    <!-- Empty State -->
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <h4>No Reports Yet</h4>
+      <p>You haven't uploaded any road images for analysis yet.<br>
+         Start by uploading your first image to get detailed insights.</p>
+      <a href="{% url 'upload_road_image' %}" class="btn-upload">
+        Upload Your First Image
+      </a>
+    </div>
+  {% endif %}
+
+</div>
+
+<!-- Optional: Add this JavaScript for search functionality -->
+<!--
+<script>
+document.getElementById('searchReports')?.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const reportCards = document.querySelectorAll('.report-card');
+    
+    reportCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(searchTerm) ? 'block' : 'none';
+    });
+});
+
+function deleteReport(reportId) {
+    if (confirm('Are you sure you want to delete this report?')) {
+        // Add your delete logic here
+        // You'll need to create a delete URL and CSRF token
+        fetch(`/delete-report/${reportId}/`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}'
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                location.reload();
+            }
+        });
+    }
+}
+</script>
+-->
+{% endblock %}

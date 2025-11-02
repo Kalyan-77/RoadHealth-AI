@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile - RoadHealth AI</title>
+  <style>
+    /* General Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    /* Main Container */
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      padding: 40px;
+      width: 100%;
+      max-width: 600px;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .logo-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    h2 {
+      color: #333;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* Success/Error Messages */
+    .message {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .success-message {
+      background-color: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid #10b981;
+    }
+
+    .error-message {
+      background-color: #fee2e2;
+      color: #dc2626;
+      border-left: 4px solid #dc2626;
+    }
+
+    /* Form Styles */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      color: #555;
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .label-icon {
+      font-size: 16px;
+    }
+
+    input[type="email"],
+    input[type="text"],
+    textarea {
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      outline: none;
+      background-color: #fafafa;
+      font-family: inherit;
+    }
+
+    input[type="email"]:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: #667eea;
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* File Upload Styles */
+    .file-upload-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .current-image {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .current-image img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #667eea;
+    }
+
+    .current-image-info {
+      flex: 1;
+    }
+
+    .current-image-label {
+      font-size: 12px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .current-image-name {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .file-input-custom {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    input[type="file"] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .file-input-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      background: #f8f9fa;
+      border: 2px dashed #d0d0d0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .file-input-label:hover {
+      background: #e9ecef;
+      border-color: #667eea;
+      color: #667eea;
+    }
+
+    .file-input-custom input[type="file"]:focus + .file-input-label {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    button[type="submit"],
+    .back-btn {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button[type="submit"] {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0);
+    }
+
+    .back-btn {
+      background: white;
+      color: #666;
+      border: 2px solid #e0e0e0;
+    }
+
+    .back-btn:hover {
+      background: #f8f9fa;
+      border-color: #667eea;
+      color: #667eea;
+      transform: translateY(-2px);
+    }
+
+    /* Helper Text */
+    .helper-text {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .button-group {
+        flex-direction: column-reverse;
+      }
+
+      button[type="submit"],
+      .back-btn {
+        width: 100%;
+      }
+    }
+
+    /* Loading State */
+    .btn-loading {
+      position: relative;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .btn-loading::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      top: 50%;
+      left: 50%;
+      margin-left: -8px;
+      margin-top: -8px;
+      border: 2px solid white;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-icon">✏️</div>
+      <h2>Edit Profile</h2>
+      <p class="subtitle">Update your personal information</p>
+    </div>
+
+    <!-- Success/Error Messages -->
+    {% if success %}
+    <div class="message success-message">
+      ✓ Profile updated successfully!
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="message error-message">
+      ⚠ {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- Edit Form -->
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>
+          <span class="label-icon">📧</span>
+          Email Address
+        </label>
+        <input type="email" name="email" value="{{ profile.user.email }}" required>
+        <span class="helper-text">Your email address for account notifications</span>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label>
+          <span class="label-icon">📱</span>
+          Phone Number
+        </label>
+        <input type="text" name="phone" value="{{ profile.phone }}" placeholder="Enter your phone number">
+        <span class="helper-text">Optional: For contact purposes</span>
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <label>
+          <span class="label-icon">📍</span>
+          Address
+        </label>
+        <textarea name="address" placeholder="Enter your address">{{ profile.address }}</textarea>
+        <span class="helper-text">Optional: Your location or office address</span>
+      </div>
+
+      <!-- Profile Picture -->
+      <div class="form-group">
+        <label>
+          <span class="label-icon">📷</span>
+          Profile Picture
+        </label>
+        
+        <div class="file-upload-wrapper">
+          {% if profile.profile_pic %}
+          <div class="current-image">
+            <img src="{{ profile.profile_pic.url }}" alt="Current Profile Picture">
+            <div class="current-image-info">
+              <div class="current-image-label">Current Picture</div>
+              <div class="current-image-name">profile_image.jpg</div>
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="file-input-custom">
+            <input type="file" name="profile_pic" accept="image/*" id="profile_pic">
+            <label for="profile_pic" class="file-input-label">
+              <span>📁</span>
+              <span>Choose new profile picture</span>
+            </label>
+          </div>
+        </div>
+        <span class="helper-text">Supported formats: JPG, PNG, GIF (Max 5MB)</span>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-group">
+        <a href="{% url 'profile' %}" class="back-btn">
+          ← Back to Profile
+        </a>
+        <button type="submit">
+          💾 Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // File input display name
+    document.getElementById('profile_pic').addEventListener('change', function(e) {
+      const fileName = e.target.files[0]?.name;
+      if (fileName) {
+        const label = e.target.nextElementSibling;
+        label.innerHTML = `<span>📁</span><span>${fileName}</span>`;
+      }
+    });
+
+    // Form submission loading state
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const submitBtn = this.querySelector('button[type="submit"]');
+      submitBtn.classList.add('btn-loading');
+      submitBtn.textContent = 'Saving...';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - RoadHealth{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="main-container">
+  <!-- Profile Card -->
+  <div class="profile-card">
+    <div class="profile-pic-container">
+      {% if profile.profile_pic %}
+        <img src="{{ profile.profile_pic.url }}" alt="Profile Picture" class="profile-pic">
+      {% else %}
+        <div class="no-profile-pic">
+          {{ profile.user.username|first|upper }}
+        </div>
+      {% endif %}
+    </div>
+
+    <h2 class="profile-name">{{ profile.user.username }}</h2>
+    <p class="profile-email">{{ profile.user.email }}</p>
+
+    <div class="action-buttons">
+      <a href="{% url 'edit_profile' %}" class="edit-profile-btn">✏️ Edit Profile</a>
+      <a href="{% url 'logout' %}" class="logout-btn">🚪 Logout</a>
+    </div>
+
+    <div class="profile-stats">
+      <div class="stat-item">
+        <span class="stat-value">24</span>
+        <span class="stat-label">Analyses</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">12</span>
+        <span class="stat-label">Reports</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Section -->
+  <div class="info-section">
+    <h3 class="section-title">
+      <span class="section-icon">📋</span>
+      Personal Information
+    </h3>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-icon">👤</div>
+        <div class="info-content">
+          <div class="info-label">Username</div>
+          <div class="info-value">{{ profile.user.username }}</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📧</div>
+        <div class="info-content">
+          <div class="info-label">Email Address</div>
+          <div class="info-value">{{ profile.user.email }}</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div class="info-content">
+          <div class="info-label">Phone Number</div>
+          <div class="info-value {% if not profile.phone %}empty-value{% endif %}">
+            {{ profile.phone|default:"Not provided" }}
+          </div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-content">
+          <div class="info-label">Address</div>
+          <div class="info-value {% if not profile.address %}empty-value{% endif %}">
+            {{ profile.address|default:"Not provided" }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
